@@ -1,0 +1,31 @@
+const express=require("express")
+const errorGlobal = require("./helper/error.handling")
+const notFound = require("./helper/notfound")
+const teacherRouter = require("./routes/teacher.router")
+const subjectTeacherRouter = require("./routes/subjectteacher.router")
+const studentRouter = require("./routes/student.router")
+const classRouter = require("./routes/class.router")
+const scoreRouter = require("./routes/score.router")
+const attendenceRouter = require("./routes/attendence.router")
+const userRouter  = require("./routes/user.router")
+const authRouter = require("./routes/auth.router")
+const cookieParser = require("cookie-parser")
+const { authGuard } = require("./guards/auth.guards")
+const app=express()
+app.use(express.json())
+app.use(cookieParser())
+
+
+app.use("/api/teacher",authGuard,teacherRouter)
+app.use("/api/subject",authGuard,subjectTeacherRouter)
+app.use("/api/student",authGuard,studentRouter)
+app.use("/api/class",authGuard,classRouter)
+app.use("/api/score",authGuard,scoreRouter)
+app.use("/api/attendence",authGuard,attendenceRouter)
+app.use("/api/user",userRouter)
+app.use("/api/auth",authRouter)
+
+app.use(notFound)
+app.use(errorGlobal)
+
+module.exports= app

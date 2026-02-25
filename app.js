@@ -11,11 +11,12 @@ const userRouter  = require("./routes/user.router")
 const authRouter = require("./routes/auth.router")
 const cookieParser = require("cookie-parser")
 const { authGuard } = require("./guards/auth.guards")
+const uploadRouter = require("./routes/upload.router")
 const app=express()
 app.use(express.json())
 app.use(cookieParser())
 
-
+app.use("/api/upload",uploadRouter)
 app.use("/api/teacher",authGuard,teacherRouter)
 app.use("/api/subject",authGuard,subjectTeacherRouter)
 app.use("/api/student",authGuard,studentRouter)

@@ -2,7 +2,6 @@ const user = require("../models/user.model")
 const create = async (req,res,next)=>{
     try {
       
-
         const doc=await user.create(req.body)
         res.status(201).json(
             {
@@ -44,7 +43,7 @@ const findOne= async (req,res,next)=>{
 }
 const update = async (req,res,next)=>{
         try {
-            console.log(req.body)
+            
             const id=req.params.id
             const doc=await user.findByIdAndUpdate(id,req.body,{
                 runValidators:true,

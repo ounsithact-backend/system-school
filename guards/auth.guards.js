@@ -29,9 +29,8 @@ const authGuard=async(req,res,next)=>{
 
             const payload=verifyToken(token)
             
-
             const User= await user.findById(payload.userId)
-            console.log(User)
+             console.log(User)
             if(!User){
                return res.status(401).json(
                {

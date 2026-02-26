@@ -31,7 +31,7 @@ const signup= async (req,res,next)=>{
     } catch (error) {
         next(error)
     }
-}
+} 
 
 const signin= async(req,res,next)=>{
     try {
@@ -47,7 +47,7 @@ const signin= async(req,res,next)=>{
         }
             //check if user exist our database or not
           const User=await user.findOne({email})
-             console.log(User)
+              console.log(User)
             if(!User){
                 return res.status(404).json(
                     {
